@@ -53,7 +53,11 @@ export default function DragonBallArena() {
         <FighterSelector
           characters={battleRoster}
           openModal={arena.isModalOpen}
-          onOpenChange={() => arena.setActiveSlot(null)}
+          onOpenChange={(open) => {
+            if (!open) {
+              arena.setActiveSlot(null)
+            }
+          }}
           onCharacterSelect={arena.selectCharacter}
         />
       </Profiler>

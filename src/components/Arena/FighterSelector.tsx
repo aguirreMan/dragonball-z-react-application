@@ -18,9 +18,13 @@ export default function FighterSelector({ characters, openModal, onOpenChange, o
           <Dialog.Title className="text-2xl font-black text-primary">
             Select a character
           </Dialog.Title>
+          <Dialog.Description className="sr-only">
+            Choose a character to compete in the Dragon Ball Arena.
+          </Dialog.Description>
           <div className='mt-6 grid grid-cols-2 gap-4 md:grid-cols-4'>
             {characters.map((character) => (
               <button
+                type='button'
                 key={character.id}
                 onClick={() => onCharacterSelect(character)}
                 className='w-full p-4 text-center'

@@ -4,6 +4,17 @@ import tailwindcss from '@tailwindcss/vite'
 import tsconfigPaths from 'vite-tsconfig-paths'
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react(), tailwindcss(), tsconfigPaths()]
-})
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), tailwindcss(), tsconfigPaths()],
+
+  resolve: {
+    alias: mode === 'profiling'
+      ? [
+        {
+          find: 'react-dom/client',
+          replacement: 'react-dom/profiling',
+        },
+      ]
+      : [],
+  },
+}))
