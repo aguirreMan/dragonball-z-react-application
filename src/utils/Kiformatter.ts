@@ -1,30 +1,35 @@
-export function parseKi(ki: string | undefined): bigint | null{
+const multipliers = {
+  million: 10n ** 6n,
+  billion: 10n ** 9n,
+  trillion: 10n ** 12n,
+  quadrillion: 10n ** 15n,
+  quintillion: 10n ** 18n,
+  sextillion: 10n ** 21n,
+  septillion: 10n ** 24n,
+  octillion: 10n ** 27n
+} as const satisfies Record<string, bigint>
+
+const multiplierEntries = Object.entries(multipliers)
+
+
+export function parseKi(ki: string | undefined): bigint | null {
   if (!ki || ki === '0') return 0n
 
   const cleanString = ki
-      .trim()
-      .toLowerCase()
-      .split(',')
-      .join('')
-      .replace('septllion', 'septillion')
+    .trim()
+    .toLowerCase()
+    .split(',')
+    .join('')
+    .replace('septllion', 'septillion')
 
-  const multipliers: { [key: string]: bigint } = {
-    million: 10n ** 6n,
-    billion: 10n ** 9n,
-    trillion: 10n ** 12n,
-    quadrillion: 10n ** 15n,
-    quintillion: 10n ** 18n,
-    sextillion: 10n ** 21n,
-    septillion: 10n ** 24n,
-    octillion: 10n ** 27n
-  }
 
   if (cleanString === 'unknown' || cleanString.includes('googolplex')) {
     return null
   }
 
   let result: bigint | undefined
-  for(const [numberValue, multiplier] of Object.entries(multipliers)) {
+
+  for (const [numberValue, multiplier] of multiplierEntries) {
     if (cleanString.includes(numberValue)) {
       const numberPart = cleanString.replace(numberValue, '').trim()
       // Handle potential decimals in the string (like 19.84)
@@ -48,20 +53,16 @@ export function formatKiForDisplay(rawValue: string | undefined): string {
 }
 
 function parseDecimalsBigInt(numberString: string, multiplier: bigint): bigint {
-  try {
-    if (!numberString.includes('.')) {
-      return BigInt(numberString) * multiplier
-    }
-
-    const [integerPart, fractionPart] = numberString.split('.')
-    const exponent = multiplier.toString().length - 1 // count of zeros in the multiplier
-
-    const paddedFraction = (fractionPart + '0'.repeat(exponent)).slice(0, exponent)
-
-    return BigInt((integerPart || '0') + paddedFraction)
-  } catch {
-    return 0n
+  if (!numberString.includes('.')) {
+    return BigInt(numberString) * multiplier
   }
+
+  const [integerPart, fractionPart] = numberString.split('.')
+  const exponent = multiplier.toString().length - 1 // count of zeros in the multiplier
+
+  const paddedFraction = (fractionPart + '0'.repeat(exponent)).slice(0, exponent)
+
+  return BigInt((integerPart || '0') + paddedFraction)
 }
 
 export function formatCharacterKi(ki: bigint): string {
@@ -76,12 +77,12 @@ export function formatCharacterKi(ki: bigint): string {
     { name: 'million', value: 10n ** 6n },
   ]
   for (const unit of units) {
-    if(ki >= unit.value) {
+    if (ki >= unit.value) {
       const scaledNumber = (ki * 100n) / unit.value
       const wholeNumber = scaledNumber / 100n
       const decimal = scaledNumber % 100n
 
-      if(decimal === 0n ) return `${wholeNumber} ${unit.name}`
+      if (decimal === 0n) return `${wholeNumber} ${unit.name}`
 
       const decimalString = decimal.toString().padStart(2, '0')
       return `${wholeNumber}.${decimalString} ${unit.name}`

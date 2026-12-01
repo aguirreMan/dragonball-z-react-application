@@ -47,10 +47,3 @@ export interface FighterSlotProps {
   character: Character | null
   onCharacterSelect: (selection: 'left' | 'right') => void
 }
-
-export interface FighterSelectorProps {
-  characters: Character[]
-  openModal: boolean
-  onOpenChange: (open: boolean) => void
-  onCharacterSelect: (character: Character) => void
-}

@@ -1,4 +1,10 @@
-import type { FighterSlotProps } from '@/types/types'
+import type { Character } from "@/types/types"
+
+interface FighterSlotProps {
+  side: 'left' | 'right'
+  character: Character | null
+  onCharacterSelect: (selection: 'left' | 'right') => void
+}
 
 export default function FighterSlot({ side, character, onCharacterSelect }: FighterSlotProps) {
   return (

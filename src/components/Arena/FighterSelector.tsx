@@ -1,5 +1,13 @@
 import * as Dialog from '@radix-ui/react-dialog'
-import type { FighterSelectorProps } from '@/types/types'
+import type { Character } from '@/types/types'
+
+interface FighterSelectorProps {
+  characters: Character[]
+  openModal: boolean
+  onOpenChange: (open: boolean) => void
+  onCharacterSelect: (character: Character) => void
+}
+
 
 export default function FighterSelector({ characters, openModal, onOpenChange, onCharacterSelect }: FighterSelectorProps) {
   return (

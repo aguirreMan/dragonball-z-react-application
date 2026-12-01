@@ -28,27 +28,27 @@ export function useBattleCoordinator({ onStartBattle, onPickWinner }: UseBattleC
     }
   }
 
-    function startFight() {
-      tickerRef.current = 5
-      setCountDown(5)
-      onStartBattle()
+  function startFight() {
+    //tickerRef.current = 5
+    setCountDown(5)
+    onStartBattle()
 
+    if (countdownInterval.current) clearInterval(countdownInterval.current)
+
+    countdownInterval.current = setInterval(handleTimer, 1000)
+  }
+
+  function resetFight() {
+    tickerRef.current = 5
+    setCountDown(5)
+    if (countdownInterval.current) clearInterval(countdownInterval.current)
+  }
+
+  useEffect(() => {
+    return () => {
       if (countdownInterval.current) clearInterval(countdownInterval.current)
-
-      countdownInterval.current = setInterval(handleTimer, 1000)
     }
+  }, [])
 
-    function resetFight() {
-      tickerRef.current = 5
-      setCountDown(5)
-      if (countdownInterval.current) clearInterval(countdownInterval.current)
-    }
-
-    useEffect(() => {
-      return () => {
-        if (countdownInterval.current) clearInterval(countdownInterval.current)
-      }
-    }, [])
-
-    return { startFight, resetFight, countDown }
+  return { startFight, resetFight, countDown }
 }

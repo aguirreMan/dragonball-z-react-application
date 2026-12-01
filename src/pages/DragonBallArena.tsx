@@ -1,3 +1,5 @@
+import { Profiler } from 'react'
+import { handleRender } from '@/utils/profiler'
 import { useFetchData } from '@/hooks/useFetchData'
 import { useDragonBallArena } from '@/hooks/useDragonBallArena'
 import { useBattleCoordinator } from '@/hooks/useBattleCoordinator'
@@ -47,23 +49,28 @@ export default function DragonBallArena() {
           />
         </div>
       )}
+      <Profiler id='figher selector' onRender={handleRender}>
+        <FighterSelector
+          characters={battleRoster}
+          openModal={arena.isModalOpen}
+          onOpenChange={() => arena.setActiveSlot(null)}
+          onCharacterSelect={arena.selectCharacter}
+        />
+      </Profiler>
 
-      <FighterSelector
-        characters={battleRoster}
-        openModal={arena.isModalOpen}
-        onOpenChange={() => arena.setActiveSlot(null)}
-        onCharacterSelect={arena.selectCharacter}
-      />
-      <ArenaBattleModal
-        left={arena.leftSideCharacter}
-        right={arena.rightSideCharacter}
-        winnerSide={arena.winner}
-        isUpset={arena.isUpset}
-        isOpen={arena.phase === 'comparing_characters' || arena.phase === 'picking_winner'}
-        onClose={resetArena}
-        countDown={battleCoordinator.countDown}
-        phase={arena.phase}
-      />
-    </section>
+      <Profiler id='arena-battle-modal' onRender={handleRender}>
+        <ArenaBattleModal
+          left={arena.leftSideCharacter}
+          right={arena.rightSideCharacter}
+          winnerSide={arena.winner}
+          isUpset={arena.isUpset}
+          isOpen={arena.phase === 'comparing_characters' || arena.phase === 'picking_winner'}
+          onClose={resetArena}
+          countDown={battleCoordinator.countDown}
+          phase={arena.phase}
+        />
+      </Profiler>
+
+    </section >
   )
 }

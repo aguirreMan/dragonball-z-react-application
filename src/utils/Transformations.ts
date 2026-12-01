@@ -9,7 +9,7 @@ export function getMaxKi(transformations: Transformations[]): bigint {
 }
 
 export function sortTransformationsByKI(transformations: Transformations[]): Transformations[] {
-  return transformations.sort((a, b) => {
+  return [...transformations].sort((a, b) => {
     const kiA = parseKi(a.ki)
     const kiB = parseKi(b.ki)
 

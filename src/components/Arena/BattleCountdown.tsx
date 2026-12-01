@@ -22,7 +22,7 @@ export default function BattleCountdown({ seconds }: BattleCountdownProps) {
       <motion.div
         className='absolute inset-8 rounded-full bg-arena-primary/25 blur-2xl'
         animate={{
-           scale: [1, 1.2, 1]
+          scale: [1, 1.2, 1]
         }}
         transition={{
           duration: 1.5,
