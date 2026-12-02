@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 
 interface UseBattleCoordinatorProps {
   onStartBattle: () => void
@@ -10,6 +10,8 @@ export function useBattleCoordinator({ onStartBattle, onPickWinner }: UseBattleC
 
   const countdownInterval = useRef<ReturnType<typeof setInterval> | null>(null)
   const tickerRef = useRef(5)
+
+  //console.log('usebattle rendering ', countDown)
 
   function finishBattle() {
     if (countdownInterval.current) {
@@ -38,11 +40,15 @@ export function useBattleCoordinator({ onStartBattle, onPickWinner }: UseBattleC
     countdownInterval.current = setInterval(handleTimer, 1000)
   }
 
-  function resetFight() {
+  const resetFight = useCallback(() => {
     tickerRef.current = 5
     setCountDown(5)
-    if (countdownInterval.current) clearInterval(countdownInterval.current)
-  }
+
+    if (countdownInterval.current) {
+      clearInterval(countdownInterval.current)
+    }
+  }, [])
+
 
   useEffect(() => {
     return () => {
@@ -50,5 +56,19 @@ export function useBattleCoordinator({ onStartBattle, onPickWinner }: UseBattleC
     }
   }, [])
 
+  // const previousResetFight = useRef(resetFight)
+
+  /*
+    useEffect(() => {
+      console.count('Coordinator effect executed')
+  
+      console.log(
+        'Same resetFight reference:',
+        Object.is(previousResetFight.current, resetFight)
+      )
+  
+      previousResetFight.current = resetFight
+    })
+  */
   return { startFight, resetFight, countDown }
 }

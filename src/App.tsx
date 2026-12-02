@@ -1,6 +1,4 @@
 import { createBrowserRouter, RouterProvider } from 'react-router'
-import { Profiler } from 'react'
-import { handleRender } from './utils/profiler'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import Planets from './pages/Planets'
@@ -25,9 +23,8 @@ const router = createBrowserRouter([
       {
         path: 'arena',
         element: (
-          <Profiler id="DragonBallArena" onRender={handleRender}>
-            <DragonBallArena />
-          </Profiler>
+          <DragonBallArena />
+
         ),
       },
     ],

@@ -1,4 +1,4 @@
-import { Profiler } from 'react'
+import { useMemo, Profiler } from 'react'
 import { handleRender } from '@/utils/profiler'
 import { useFetchData } from '@/hooks/useFetchData'
 import { useDragonBallArena } from '@/hooks/useDragonBallArena'
@@ -15,10 +15,14 @@ export default function DragonBallArena() {
   const { data } = useFetchData<CharacterResponse>(`${BASE_URL}/characters?limit=58`)
   const arena = useDragonBallArena()
 
-  const battleRoster = data?.items.filter((character) => {
-    const maxKi = parseKi(character.maxKi)
-    return maxKi !== null && maxKi > 0n
-  }) ?? []
+  const battleRoster = useMemo(() => {
+    console.count('Battle roster calculated')
+
+    return data?.items.filter((character) => {
+      const maxKi = parseKi(character.maxKi)
+      return maxKi !== null && maxKi > 0n
+    }) ?? []
+  }, [data?.items])
 
   const battleCoordinator = useBattleCoordinator({
     onStartBattle: arena.startBattle,
@@ -49,7 +53,7 @@ export default function DragonBallArena() {
           />
         </div>
       )}
-      <Profiler id='figher selector' onRender={handleRender}>
+      <Profiler id='Fighter Selector' onRender={handleRender}>
         <FighterSelector
           characters={battleRoster}
           openModal={arena.isModalOpen}
@@ -62,18 +66,16 @@ export default function DragonBallArena() {
         />
       </Profiler>
 
-      <Profiler id='arena-battle-modal' onRender={handleRender}>
-        <ArenaBattleModal
-          left={arena.leftSideCharacter}
-          right={arena.rightSideCharacter}
-          winnerSide={arena.winner}
-          isUpset={arena.isUpset}
-          isOpen={arena.phase === 'comparing_characters' || arena.phase === 'picking_winner'}
-          onClose={resetArena}
-          countDown={battleCoordinator.countDown}
-          phase={arena.phase}
-        />
-      </Profiler>
+      <ArenaBattleModal
+        left={arena.leftSideCharacter}
+        right={arena.rightSideCharacter}
+        winnerSide={arena.winner}
+        isUpset={arena.isUpset}
+        isOpen={arena.phase === 'comparing_characters' || arena.phase === 'picking_winner'}
+        onClose={resetArena}
+        countDown={battleCoordinator.countDown}
+        phase={arena.phase}
+      />
 
     </section >
   )
