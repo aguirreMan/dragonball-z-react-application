@@ -1,13 +1,13 @@
 import type { Character } from '@/types/types'
 import { Link } from 'react-router'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { Button } from '@/components/shared/Button'
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/shared/Card'
 import { AffiliationBadge } from '@/components/Characters/AffiliationBadge'
 
 export default function CharacterCard({ character }: { character: Character }) {
   return (
-    <motion.article whileHover={{ scale: 1.05, y: -5}} transition={{ duration: 0.2 }}>
+    <motion.article whileHover={{ scale: 1.05, y: -5 }} transition={{ duration: 0.2 }}>
       <Card>
         <CardHeader>
           <CardTitle className='text-primary'>
