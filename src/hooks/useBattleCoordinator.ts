@@ -11,13 +11,16 @@ export function useBattleCoordinator({ onStartBattle, onPickWinner }: UseBattleC
   const countdownInterval = useRef<ReturnType<typeof setInterval> | null>(null)
   const tickerRef = useRef(5)
 
-  //console.log('usebattle rendering ', countDown)
-
-  function finishBattle() {
-    if (countdownInterval.current) {
+  const clearCountdown = useCallback(() => {
+    if (countdownInterval.current !== null) {
       clearInterval(countdownInterval.current)
       countdownInterval.current = null
     }
+  }, [])
+
+
+  function finishBattle() {
+    clearCountdown()
     onPickWinner()
   }
 
@@ -31,7 +34,7 @@ export function useBattleCoordinator({ onStartBattle, onPickWinner }: UseBattleC
   }
 
   function startFight() {
-    //tickerRef.current = 5
+    tickerRef.current = 5
     setCountDown(5)
     onStartBattle()
 
@@ -56,19 +59,5 @@ export function useBattleCoordinator({ onStartBattle, onPickWinner }: UseBattleC
     }
   }, [])
 
-  // const previousResetFight = useRef(resetFight)
-
-  /*
-    useEffect(() => {
-      console.count('Coordinator effect executed')
-  
-      console.log(
-        'Same resetFight reference:',
-        Object.is(previousResetFight.current, resetFight)
-      )
-  
-      previousResetFight.current = resetFight
-    })
-  */
   return { startFight, resetFight, countDown }
 }

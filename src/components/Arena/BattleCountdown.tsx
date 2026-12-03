@@ -1,15 +1,21 @@
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
+import { cn } from '@/lib/utils/utils'
 
 interface BattleCountdownProps {
   seconds: number
 }
 
 export default function BattleCountdown({ seconds }: BattleCountdownProps) {
+  const shouldReduceMotion = useReducedMotion()
+
   return (
     <div className='relative flex items-center justify-center h-80 w-80'>
       <motion.div
-        className='absolute inset-0 rounded-full border-4 border-arena-primary'
-        animate={{
+        className={cn(
+          'absolute inset-0 rounded-full border-4 border-arena-primary',
+          shouldReduceMotion && 'opacity-75'
+        )}
+        animate={shouldReduceMotion ? undefined : {
           scale: [1, 1.1, 1],
           opacity: [0.5, 1, 0.5],
         }}

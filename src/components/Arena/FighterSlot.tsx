@@ -9,6 +9,8 @@ interface FighterSlotProps {
 export default function FighterSlot({ side, character, onCharacterSelect }: FighterSlotProps) {
   return (
     <button
+      id={`fighter-slot-${side}`}
+      type='button'
       onClick={() => onCharacterSelect(side)}
       className={`min-h-90 w-full rounded-2xl p-6 flex flex-col items-center justify-center gap-3 cursor-pointer transition-colors
         ${character

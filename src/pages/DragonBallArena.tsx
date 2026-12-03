@@ -1,5 +1,5 @@
-import { useMemo, Profiler } from 'react'
-import { handleRender } from '@/utils/profiler'
+import { useMemo, useCallback } from 'react' //Profiler } from 'react'
+//import { handleRender } from '@/utils/profiler'
 import { useFetchData } from '@/hooks/useFetchData'
 import { useDragonBallArena } from '@/hooks/useDragonBallArena'
 import { useBattleCoordinator } from '@/hooks/useBattleCoordinator'
@@ -16,8 +16,6 @@ export default function DragonBallArena() {
   const arena = useDragonBallArena()
 
   const battleRoster = useMemo(() => {
-    console.count('Battle roster calculated')
-
     return data?.items.filter((character) => {
       const maxKi = parseKi(character.maxKi)
       return maxKi !== null && maxKi > 0n
@@ -29,10 +27,23 @@ export default function DragonBallArena() {
     onPickWinner: arena.pickWinner,
   })
 
-  function resetArena() {
-    arena.resetArena()
-    battleCoordinator.resetFight()
-  }
+  const { resetArena: resetArenaState } = arena
+  const { resetFight } = battleCoordinator
+
+  const resetArena = useCallback(() => {
+    resetArenaState()
+    resetFight()
+  }, [resetArenaState, resetFight])
+
+  const setActiveSlot = arena.setActiveSlot
+
+
+  const handleOpenChange = useCallback((open: boolean) => {
+    if (!open) {
+      setActiveSlot(null)
+    }
+  }, [setActiveSlot])
+
   return (
     <section className='mx-auto max-w-5xl px-4 py-10 space-y-10'>
       <h1 className='text-arena-primary text-shadow-arena-glow text-4xl md:text-5xl font-black text-center tracking-tight'>
@@ -53,18 +64,14 @@ export default function DragonBallArena() {
           />
         </div>
       )}
-      <Profiler id='Fighter Selector' onRender={handleRender}>
-        <FighterSelector
-          characters={battleRoster}
-          openModal={arena.isModalOpen}
-          onOpenChange={(open) => {
-            if (!open) {
-              arena.setActiveSlot(null)
-            }
-          }}
-          onCharacterSelect={arena.selectCharacter}
-        />
-      </Profiler>
+
+      <FighterSelector
+        characters={battleRoster}
+        activeSlot={arena.activeSlot}
+        onOpenChange={handleOpenChange}
+        onCharacterSelect={arena.selectCharacter}
+      />
+
 
       <ArenaBattleModal
         left={arena.leftSideCharacter}

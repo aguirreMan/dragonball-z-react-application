@@ -15,26 +15,35 @@ interface PostFightFighterProps {
 export default function PostFightFighter({ side, character, isWinner, percentage }: PostFightFighterProps) {
   return (
     <motion.div
-      className={cn(
-        'relative flex flex-1 flex-col items-center gap-4',
-        !isWinner && 'opacity-50'
-      )}
-      initial={{ opacity: 0 ,x: side === 'left' ? -40 : 40  }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
+      className="relative flex flex-1 flex-col items-center gap-4"
+      initial={{
+        opacity: 0,
+        x: side === 'left' ? -40 : 40,
+      }}
+      animate={{
+        opacity: isWinner ? 1 : 0.5,
+        x: 0,
+      }}
+      transition={{
+        duration: 0.5,
+        ease: 'easeOut',
+      }}
     >
       {/*Animate the winner */}
       <motion.img
         src={character.image}
-        alt={character.name}
+        alt=''
         className={cn(
-          'w-40 object-contain transition-all duration-300',
+          'w-40 object-contain',
           isWinner
-            ? 'scale-110 drop-shadow-[0_0_35px_rgba(250,204,21,0.7)]'
-            : 'scale-90 opacity-60 grayscale'
+            ? 'drop-shadow-[0_0_35px_rgba(250,204,21,0.7)]'
+            : 'grayscale'
         )}
-        animate={isWinner ? { scale: [1, 1.15, 1.2] } : { scale: 0.95 }}
-        transition={{ duration: 0.5, delay: 0.4, ease: 'easeOut'}}
+        animate={
+          isWinner
+            ? { scale: [1, 1.15, 1.3] }
+            : { scale: 0.85 }
+        }
       />
       <h2 className='text-2xl font-bold text-arena-primary mt-6 tracking-tight'>
         {character.name}

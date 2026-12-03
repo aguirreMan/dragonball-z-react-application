@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import type { Character } from '@/types/types'
 import type { DragonBallArenaPhase } from '@/utils/DragonBallArenaReducer'
 import * as Dialog from '@radix-ui/react-dialog'
@@ -16,35 +17,54 @@ interface ArenaBattleModalProps {
   isUpset: boolean | null
 }
 
-export default function ArenaBattleModal({ left, right, winnerSide, isOpen, onClose, countDown, phase, isUpset }: ArenaBattleModalProps) {
+function ArenaBattleModal({ left, right, winnerSide, isOpen, onClose, countDown, phase, isUpset }: ArenaBattleModalProps) {
   const isCountingDown = phase === 'comparing_characters'
   const winnerName = winnerSide === 'left' ? left?.name : winnerSide === 'right' ? right?.name : null
 
   return (
-    <Dialog.Root open={isOpen} onOpenChange={onClose}>
+    <Dialog.Root
+      open={isOpen}
+      onOpenChange={(open) => {
+        // Dismissal is blocked during the countdown; only reset once the battle has finished.
+        if (!open && !isCountingDown) {
+          onClose()
+        }
+      }}
+    >
       <Dialog.Portal>
         <Dialog.Overlay className='fixed inset-0 bg-black/70 backdrop-blur-sm z-50 transition-opacity flex items-center
           justify-center p-4 md:p-10'
         >
-          <Dialog.Content className=' w-full max-w-7xl bg-arena-surface
+          <Dialog.Content
+            onEscapeKeyDown={(e) => { if (isCountingDown) e.preventDefault() }}
+            onInteractOutside={(e) => { if (isCountingDown) e.preventDefault() }}
+            onCloseAutoFocus={(e) => {
+              // No Dialog.Trigger exists, so Radix has nothing to return focus to.
+              e.preventDefault()
+              document.getElementById('fighter-slot-left')?.focus()
+            }}
+            className=' w-full max-w-7xl bg-arena-surface
             border border-arena-primary/40 shadow-arena-primary/10 p-6 rounded-2xl text-center shadow-2xl
             z-50 focus:outline-none'>
 
-              <Dialog.Title
-                className={`text-3xl font-black uppercase tracking-tight italic ${
-                  isUpset && !isCountingDown ? 'text-destructive' : 'text-primary'
+            <Dialog.Title
+              aria-live='polite'
+              aria-atomic='true'
+              className={`text-3xl font-black uppercase tracking-tight italic ${isUpset && !isCountingDown ? 'text-destructive' : 'text-primary'
                 }`}
-              >
-                {isCountingDown
-                  ? 'Battle in Progress...'
-                  : winnerName
+            >
+              {isCountingDown
+                ? 'Battle in Progress...'
+                : winnerName
                   ? isUpset
                     ? `Upset! ${winnerName} Defies the Odds!`
                     : `The Winner Is ${winnerName}!`
                   : 'Battle Winner!'}
-              </Dialog.Title>
+            </Dialog.Title>
             <Dialog.Description className='sr-only'>
-              This modal displays the countdown and victor of the Arena battle.
+              {left && right
+                ? `Arena battle: ${left.name} versus ${right.name}.`
+                : 'Arena battle.'}
             </Dialog.Description>
 
             {isCountingDown ? (
@@ -61,7 +81,6 @@ export default function ArenaBattleModal({ left, right, winnerSide, isOpen, onCl
               {!isCountingDown && (
                 <Dialog.Close asChild>
                   <Button
-                    onClick={onClose}
                     className='px-6 py-3 font-bold bg-arena-primary shadow-lg'
                   >
                     Close Arena
@@ -75,3 +94,5 @@ export default function ArenaBattleModal({ left, right, winnerSide, isOpen, onCl
     </Dialog.Root>
   )
 }
+
+export default memo(ArenaBattleModal)

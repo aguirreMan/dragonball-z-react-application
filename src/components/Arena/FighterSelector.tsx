@@ -1,20 +1,33 @@
+import { memo, useRef } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import type { Character } from '@/types/types'
 
 interface FighterSelectorProps {
   characters: Character[]
-  openModal: boolean
+  activeSlot: 'left' | 'right' | null
   onOpenChange: (open: boolean) => void
   onCharacterSelect: (character: Character) => void
 }
 
 
-export default function FighterSelector({ characters, openModal, onOpenChange, onCharacterSelect }: FighterSelectorProps) {
+function FighterSelector({ characters, activeSlot, onOpenChange, onCharacterSelect }: FighterSelectorProps) {
+  // activeSlot is already null by the time the dialog closes, so remember which slot opened it.
+  const openerSlotRef = useRef<'left' | 'right'>('left')
+
   return (
-    <Dialog.Root open={openModal} onOpenChange={onOpenChange}>
+    <Dialog.Root open={activeSlot !== null} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className='fixed inset-0 bg-black' />
-        <Dialog.Content className='fixed top-1/2 left-1/2 max-h-[80vh] max-w-4xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-card p-6'>
+        <Dialog.Content
+          onOpenAutoFocus={() => {
+            if (activeSlot) openerSlotRef.current = activeSlot
+          }}
+          onCloseAutoFocus={(e) => {
+            // No Dialog.Trigger exists, so Radix has nothing to return focus to.
+            e.preventDefault()
+            document.getElementById(`fighter-slot-${openerSlotRef.current}`)?.focus()
+          }}
+          className='fixed top-1/2 left-1/2 max-h-[80vh] max-w-4xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-card p-6'>
           <Dialog.Title className="text-2xl font-black text-primary">
             Select a character
           </Dialog.Title>
@@ -31,7 +44,7 @@ export default function FighterSelector({ characters, openModal, onOpenChange, o
               >
                 <img
                   src={character.image}
-                  alt={character.name}
+                  alt=""
                   className='h-40 w-full object-contain'
                 />
                 <p className="font-bold">{character.name}</p>
@@ -43,3 +56,5 @@ export default function FighterSelector({ characters, openModal, onOpenChange, o
     </Dialog.Root>
   )
 }
+
+export default memo(FighterSelector)

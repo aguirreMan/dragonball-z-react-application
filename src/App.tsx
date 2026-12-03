@@ -1,4 +1,5 @@
 import { createBrowserRouter, RouterProvider } from 'react-router'
+import { MotionConfig } from 'motion/react'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import Planets from './pages/Planets'
@@ -24,7 +25,6 @@ const router = createBrowserRouter([
         path: 'arena',
         element: (
           <DragonBallArena />
-
         ),
       },
     ],
@@ -33,7 +33,9 @@ const router = createBrowserRouter([
 
 function App() {
   return (
-    <RouterProvider router={router} />
+    <MotionConfig reducedMotion='user'>
+      <RouterProvider router={router} />
+    </MotionConfig>
   )
 }
 

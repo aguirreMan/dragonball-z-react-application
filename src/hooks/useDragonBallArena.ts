@@ -1,17 +1,17 @@
 import { dragonBallArenaReducer, initialDragonBallArenaState } from '@/utils/DragonBallArenaReducer'
 import type { Character } from '@/types/types'
-import { useReducer } from 'react'
+import { useReducer, useCallback } from 'react'
 
 export function useDragonBallArena() {
   const [state, dispatch] = useReducer(dragonBallArenaReducer, initialDragonBallArenaState)
 
-  function setActiveSlot(slot: 'left' | 'right' | null) {
+  const setActiveSlot = useCallback((slot: 'left' | 'right' | null) => {
     dispatch({ type: 'SET_ACTIVE_SLOT', slot })
-  }
+  }, [dispatch])
 
-  function selectCharacter(character: Character | null) {
+  const selectCharacter = useCallback((character: Character | null) => {
     dispatch({ type: 'SELECT_CHARACTER', character })
-  }
+  }, [dispatch])
 
   function swapCharacters() {
     dispatch({ type: 'SWAP_CHARACTERS' })
@@ -26,9 +26,9 @@ export function useDragonBallArena() {
     dispatch({ type: 'PICK_WINNER', luck: randomLuck })
   }
 
-  function resetArena() {
+  const resetArena = useCallback(() => {
     dispatch({ type: 'RESET_ARENA' })
-  }
+  }, [dispatch])
 
   return {
     leftSideCharacter: state.leftSideCharacter,
@@ -38,7 +38,6 @@ export function useDragonBallArena() {
     winner: state.winner,
     isUpset: state.isUpset,
     pickWinner,
-    isModalOpen: state.activeSlot !== null,
     setActiveSlot,
     selectCharacter,
     swapCharacters,

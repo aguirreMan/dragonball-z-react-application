@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { motion } from 'motion/react'
 
 interface ArenaVSProps {
@@ -5,11 +6,12 @@ interface ArenaVSProps {
   rightSideFilled: boolean
 }
 
-export default function ArenaVS({ leftSideFilled, rightSideFilled }: ArenaVSProps) {
+function ArenaVS({ leftSideFilled, rightSideFilled }: ArenaVSProps) {
   const allSlotsSelected = leftSideFilled && rightSideFilled
+
   return (
     <motion.div
-      className='text-primary text-4xl font-black flex gap-1 tracking-widest uppercase transition-all duration-300'
+      className='text-primary text-4xl font-black flex gap-1 tracking-widest uppercase'
       animate={{
         scale: allSlotsSelected ? [1, 1.05] : 1,
         filter: allSlotsSelected
@@ -17,7 +19,12 @@ export default function ArenaVS({ leftSideFilled, rightSideFilled }: ArenaVSProp
           : 'drop-shadow(0 0 0px rgba(0,0,0,0))'
       }}
       transition={{
-        scale: { repeat: allSlotsSelected ? Infinity : 0, duration: 2, ease: 'easeInOut' },
+        scale: {
+          repeat: allSlotsSelected ? Infinity : 0,
+          repeatType: 'mirror',
+          duration: 2,
+          ease: 'easeInOut'
+        },
         filter: { duration: 0.4 }
       }}
     >
@@ -34,6 +41,7 @@ export default function ArenaVS({ leftSideFilled, rightSideFilled }: ArenaVSProp
       >
         V
       </motion.span>
+
       <motion.span
         key={`s-${rightSideFilled}`}
         animate={rightSideFilled ? {
@@ -50,3 +58,5 @@ export default function ArenaVS({ leftSideFilled, rightSideFilled }: ArenaVSProp
     </motion.div>
   )
 }
+
+export default memo(ArenaVS)

@@ -17,7 +17,7 @@ export default function Error({
         <motion.div
           className='absolute h-56 w-56 rounded-full bg-destructive/20 blur-3xl'
           animate={{ scale: [1, 1.4, 1], opacity: [0.4, 0.7, 0.4] }}
-          transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut'}}
+          transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
         />
         {[0, 1, 2].map((ring) => (
           <motion.div
@@ -46,7 +46,7 @@ export default function Error({
       </motion.h1>
       <motion.p
         className='mt-4 max-w-md text-lg text-muted-foreground'
-        initial={{ opacity: 0, y: 10}}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3, duration: 0.5 }}
       >
@@ -59,19 +59,19 @@ export default function Error({
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.35, duration: 0.5 }}
       >
-      {onRetry && (
-        <button
-          onClick={onRetry}
-          className='rounded-md bg-primary px-6 py-3 font-bold uppercase tracking-wide text-primary-foreground transition-transform hover:scale-105'
-        >
+        {onRetry && (
+          <button
+            onClick={onRetry}
+            className='rounded-md bg-primary px-6 py-3 font-bold uppercase tracking-wide text-primary-foreground transition-transform hover:scale-105'
+          >
             Try Again
-        </button>
+          </button>
         )}
         <Link
           to='/'
-            className='rounded-md border border-border bg-secondary px-6 py-3 font-bold uppercase tracking-wide text-foreground transition-colors hover:text-primary'
-          >
-            Back to Dragon Ball Field
+          className='rounded-md border border-border bg-secondary px-6 py-3 font-bold uppercase tracking-wide text-foreground transition-colors hover:text-primary'
+        >
+          Back to Dragon Ball world!
         </Link>
       </motion.div>
     </div>
