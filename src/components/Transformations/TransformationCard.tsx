@@ -2,12 +2,8 @@ import * as Dialog from '@radix-ui/react-dialog'
 import type { Transformations } from '@/types/types'
 import CharacterPowerProgress from '@/components/Characters/CharacterPowerProgress'
 import TransformationsDialog from './TransformationsDialog'
-import {
-  parseKi,
-  calculatePowerScalePercentage,
-  formatKiForDisplay,
-  formatPowerLevelsDisplay,
-} from '@/utils/Kiformatter'
+import { parseKi, formatKiForDisplay } from '@/utils/Kiformatter'
+import { calculateRelativePowerPercentage } from '@/utils/Transformations'
 
 interface TransformationCardProps {
   transformation: Transformations
@@ -17,7 +13,9 @@ interface TransformationCardProps {
 export default function TransformationCard({ transformation, maxKi }: TransformationCardProps) {
   const currentKi = parseKi(transformation.ki)
   const percentage =
-    currentKi !== null ? calculatePowerScalePercentage(currentKi, maxKi) : 0
+    currentKi !== null
+      ? calculateRelativePowerPercentage(currentKi, maxKi)
+      : 0
 
   return (
     <Dialog.Root>
@@ -39,7 +37,7 @@ export default function TransformationCard({ transformation, maxKi }: Transforma
 
         <div className='relative z-10 mt-4 text-center'>
           <span className='mb-4 mt-4 text-sm text-primary'>
-            {currentKi !== null ? formatPowerLevelsDisplay(currentKi, maxKi) : 'N/A'}
+            {currentKi !== null ? `${percentage}%` : 'N/A'}
           </span>
           <CharacterPowerProgress percentage={percentage} />
           <span className='mb-8 text-sm text-primary'>{formatKiForDisplay(transformation.ki)}</span>
