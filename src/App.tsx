@@ -2,30 +2,51 @@ import { createBrowserRouter, RouterProvider } from 'react-router'
 import { MotionConfig } from 'motion/react'
 import Layout from './components/Layout'
 import Home from './pages/Home'
-import Planets from './pages/Planets'
-import SinglePlanetsPage from './pages/SinglePlanetsPage'
-import Characters from './pages/Characters'
-import SingleCharactersPage from './pages/SingleCharactersPage'
-import TransformationsPage from './pages/TransformationPage'
-import DragonBallArena from './pages/DragonBallArena'
-
 
 const router = createBrowserRouter([
   {
     path: '/',
     element: <Layout />,
     children: [
-      { index: true, element: <Home /> },
-      { path: 'planets', element: <Planets /> },
-      { path: '/planets/:id', element: <SinglePlanetsPage /> },
-      { path: 'characters', element: <Characters /> },
-      { path: 'characters/:id', element: <SingleCharactersPage /> },
-      { path: 'transformations', element: <TransformationsPage /> },
+      {
+        index: true,
+        element: <Home />,
+      },
+      {
+        path: 'planets',
+        lazy: async () => ({
+          Component: (await import('./pages/Planets')).default,
+        }),
+      },
+      {
+        path: 'planets/:id',
+        lazy: async () => ({
+          Component: (await import('./pages/SinglePlanetsPage')).default,
+        }),
+      },
+      {
+        path: 'characters',
+        lazy: async () => ({
+          Component: (await import('./pages/Characters')).default,
+        }),
+      },
+      {
+        path: 'characters/:id',
+        lazy: async () => ({
+          Component: (await import('./pages/SingleCharactersPage')).default,
+        }),
+      },
+      {
+        path: 'transformations',
+        lazy: async () => ({
+          Component: (await import('./pages/TransformationPage')).default,
+        }),
+      },
       {
         path: 'arena',
-        element: (
-          <DragonBallArena />
-        ),
+        lazy: async () => ({
+          Component: (await import('./pages/DragonBallArena')).default,
+        }),
       },
     ],
   },
