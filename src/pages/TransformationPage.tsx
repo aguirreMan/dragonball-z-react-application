@@ -16,10 +16,10 @@ export default function TransformationsPage() {
 
   return (
     <>
-    <h1 className='mb-8 text-center text-5xl font-bold text-transformation-gold'>
+    <h1 className='mb-8 text-center text-3xl font-bold text-transformation-gold md:text-5xl'>
       Transformation Leaderboard
     </h1>
-    <div className='grid grid-cols-4 gap-2 p-4 m-4'>
+    <div className='m-4 grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
      {sortedTransformations.map((transformation) => (
        <TransformationCard key={transformation.id} transformation={transformation} maxKi={maxKi} />
      ))}
