@@ -29,7 +29,7 @@ function BasePowerReadout({ ki, animateScan }: { ki: bigint | null; animateScan:
         Base Power Level
         {scanning && scanStep < scanSteps && <span aria-hidden='true'> ⚡</span>}
       </p>
-      <div className='grid font-mono text-lg font-bold tabular-nums [overflow-wrap:anywhere] sm:text-2xl'>
+      <div className='grid font-mono text-lg font-bold tabular-nums wrap-anywhere sm:text-2xl'>
         <span className='col-start-1 row-start-1' aria-hidden={scanning || undefined}>
           {displayKi(shownKi)}
         </span>
@@ -102,7 +102,7 @@ export default function CharacterSpotlight({ fighters }: { fighters: FeaturedFig
         />
         <p className='mt-3 flex flex-wrap items-baseline justify-between gap-x-3 border-t border-border pt-3 text-sm'>
           <span className='text-muted-foreground'>Maximum Ki</span>
-          <span className='font-mono tabular-nums [overflow-wrap:anywhere]'>{displayKi(activeFighter.maxKi)}</span>
+          <span className='font-mono tabular-nums wrap-anywhere'>{displayKi(activeFighter.maxKi)}</span>
         </p>
       </div>
 

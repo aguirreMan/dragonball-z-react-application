@@ -15,15 +15,15 @@ export default function FeaturedFighters({ fighters }: { fighters: FeaturedFight
               <img src={fighter.image} alt='' loading='lazy' className='h-full max-w-full object-contain drop-shadow-lg' />
             </div>
             <div className='flex flex-1 flex-col p-4'>
-              <h3 className='text-xl font-bold tracking-wide [overflow-wrap:anywhere]'>{fighter.name}</h3>
+              <h3 className='text-xl font-bold tracking-wide wrap-anywhere'>{fighter.name}</h3>
               <dl className='my-3 space-y-1 text-sm'>
                 <div className='flex flex-wrap items-baseline justify-between gap-x-3'>
                   <dt className='text-muted-foreground'>Base Ki</dt>
-                  <dd className='font-mono tabular-nums [overflow-wrap:anywhere]'>{displayKi(fighter.baseKi)}</dd>
+                  <dd className='font-mono tabular-nums wrap-anywhere'>{displayKi(fighter.baseKi)}</dd>
                 </div>
                 <div className='flex flex-wrap items-baseline justify-between gap-x-3 text-transformation-gold'>
                   <dt>Maximum Ki</dt>
-                  <dd className='font-mono font-semibold tabular-nums [overflow-wrap:anywhere]'>{displayKi(fighter.maxKi)}</dd>
+                  <dd className='font-mono font-semibold tabular-nums wrap-anywhere'>{displayKi(fighter.maxKi)}</dd>
                 </div>
               </dl>
               <Link

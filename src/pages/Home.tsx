@@ -24,7 +24,6 @@ export default function Home() {
   if (!data) return <div>No data</div>
 
   const fighters: FeaturedFighter[] = featuredNames.flatMap((name) => {
-    console.count('Featured fighter lookup')
     const character = data.items.find(
       (item) => item.name.trim().toLowerCase() === name
     )
