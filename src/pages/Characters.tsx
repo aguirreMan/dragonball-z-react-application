@@ -16,7 +16,7 @@ export default function Characters() {
       <h1 className='mb-8 text-center text-5xl text-primary font-bold'>Characters</h1>
       <motion.div
         aria-hidden="true"
-        className="mx-auto mt-3 h-1 w-24 rounded-full bg-primary"
+        className="mx-auto mt-5 h-1 w-24 rounded-full bg-primary"
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
         transition={{

@@ -3,8 +3,6 @@ import { motion, useReducedMotion, type Variants } from 'motion/react'
 import CharacterCard from './CharacterCard'
 
 const gridVariants: Variants = {
-  hidden: {},
-
   visible: {
     transition: {
       delayChildren: (index) => Math.min(index * 0.05, 0.3),
@@ -12,11 +10,7 @@ const gridVariants: Variants = {
   },
 }
 
-export default function CharacterGrid({
-  characters,
-}: {
-  characters: CharacterResponse
-}) {
+export default function CharacterGrid({ characters }: { characters: CharacterResponse }) {
   const reduceMotion = useReducedMotion()
 
   return (
