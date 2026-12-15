@@ -1,13 +1,67 @@
 import type { Planets } from '@/types/types'
 import { Link } from 'react-router'
-import { motion } from 'motion/react'
-import { Button} from '@/components/shared/Button'
+import { motion, type Variants, useReducedMotion } from 'motion/react'
+import { Button } from '@/components/shared/Button'
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/shared/Card'
 import { Badge } from '@/components/shared/Badge'
 
+const planetVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 20,
+    scale: 0.97,
+  },
+
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.45,
+      ease: 'easeOut',
+    },
+  },
+
+  hover: {
+    y: -4,
+    scale: 1.015,
+    transition: {
+      type: 'spring',
+      stiffness: 250,
+      damping: 25,
+    },
+  },
+}
+
+const planetImageVariants: Variants = {
+  visible: {
+    scale: 1,
+    transition: {
+      duration: 0.4,
+      ease: 'easeOut',
+    },
+  },
+
+  hover: {
+    scale: 1.08,
+    transition: {
+      duration: 0.5,
+      ease: 'easeOut',
+    },
+  },
+}
+
 export default function PlanetsCard({ planet }: { planet: Planets }) {
+  const reduceMotion = useReducedMotion()
+
   return (
-    <motion.article whileHover={{ scale: 1.05, y: -5}} transition={{ duration: 0.2 }}>
+    <motion.article
+      variants={planetVariants}
+      initial={reduceMotion ? false : 'hidden'}
+      whileInView="visible"
+      whileHover="hover"
+      viewport={{ once: true, amount: 0.2 }}
+    >
       <Card>
         <CardHeader>
           <CardTitle className='text-universe-space'>
@@ -21,8 +75,17 @@ export default function PlanetsCard({ planet }: { planet: Planets }) {
             {planet.isDestroyed ? "Destroyed" : "Thriving"}
           </Badge>
         </CardHeader>
+
         <CardContent>
-          <img src={planet.image} alt={planet.name} className='mb-4 h-64 w-full rounded-lg object-cover' />
+          <div className="mb-4 overflow-hidden rounded-lg">
+            <motion.img
+              variants={planetImageVariants}
+              src={planet.image}
+              alt={planet.name}
+              loading="lazy"
+              className="h-64 w-full object-cover"
+            />
+          </div>
         </CardContent>
         <CardFooter>
           <Button asChild className='px-18 bg-secondary hover:bg-universe-space'>

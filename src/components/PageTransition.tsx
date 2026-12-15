@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotion, AnimatePresence } from 'motion/react'
 
 interface PageTransitionProps {
     children: ReactNode
@@ -10,16 +10,34 @@ export default function PageTransition({ children, pathname }: PageTransitionPro
     const reduceMotion = useReducedMotion()
 
     return (
-        <motion.div
-            key={pathname}
-            initial={reduceMotion ? false : { opacity: 0.7, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-                opacity: { duration: 0.15, ease: 'easeOut' },
-                y: { duration: 0.32, ease: 'easeOut' },
-            }}
-        >
-            {children}
-        </motion.div>
+        <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+                key={pathname}
+                initial={
+                    reduceMotion ? false : { opacity: 0.7, y: 12 }}
+                animate={{
+                    opacity: 1,
+                    y: 0,
+                    transition: {
+                        duration: reduceMotion ? 0 : 0.25,
+                        ease: 'easeOut',
+                    },
+                }}
+                exit={
+                    reduceMotion
+                        ? undefined
+                        : {
+                            opacity: 0,
+                            y: -12,
+                            transition: {
+                                duration: 0.2,
+                                ease: 'easeIn',
+                            },
+                        }
+                }
+            >
+                {children}
+            </motion.div>
+        </AnimatePresence >
     )
 }
